@@ -24,17 +24,33 @@ interface WorkoutRepository {
 
     fun observeWorkoutById(workoutId: Long): Flow<Workout?>
 
+    suspend fun getWorkoutById(workoutId: Long): Workout?
+
+    suspend fun getActiveWorkout(): Workout?
+
     fun observeWorkoutExercisesByWorkoutId(workoutId: Long): Flow<List<WorkoutExercise>>
+
+    suspend fun getWorkoutExercisesByWorkoutId(workoutId: Long): List<WorkoutExercise>
+
+    fun observeActiveWorkout(): Flow<Workout?>
 
     // Update
 
-    suspend fun updateWorkoutDetails(
+    suspend fun renameWorkout(
         workoutId: Long,
-        name: String?,
-        date: Long
+        name: String?
     )
 
-    suspend fun completeWorkout(workoutId: Long)
+    suspend fun completeWorkout(
+        workoutId: Long,
+        completedAt: Long,
+        accumulatedDurationMillis: Long,
+    ): Boolean
+
+    suspend fun resumeWorkout(
+        workoutId: Long,
+        resumedAt: Long,
+    )
 
 
     suspend fun updateWorkoutExerciseTrackingMode(
