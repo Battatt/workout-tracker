@@ -50,7 +50,7 @@ interface WorkoutRepository {
     suspend fun resumeWorkout(
         workoutId: Long,
         resumedAt: Long,
-    )
+    ): Boolean
 
 
     suspend fun updateWorkoutExerciseTrackingMode(

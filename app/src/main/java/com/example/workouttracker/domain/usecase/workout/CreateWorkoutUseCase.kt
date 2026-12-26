@@ -1,6 +1,6 @@
-package com.example.workouttracker.domain.usecase
+package com.example.workouttracker.domain.usecase.workout
 
-import com.example.workouttracker.domain.UnitOfWork
+import com.example.workouttracker.domain.transaction.UnitOfWork
 import com.example.workouttracker.domain.model.Workout
 import com.example.workouttracker.domain.repository.WorkoutRepository
 
