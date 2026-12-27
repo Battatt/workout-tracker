@@ -17,6 +17,8 @@ interface ExerciseRepository {
 
     fun observeExerciseById(exerciseId: Long): Flow<Exercise?>
 
+    suspend fun getExerciseById(exerciseId: Long): Exercise?
+
     // Update
     suspend fun updateExercise(exercise: Exercise)
 

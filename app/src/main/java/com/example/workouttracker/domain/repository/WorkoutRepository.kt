@@ -12,11 +12,13 @@ interface WorkoutRepository {
     // Create
     suspend fun createWorkout(workout: Workout): Long
 
-    suspend fun createWorkoutExercise(workoutExercise: WorkoutExercise): Long
-
     suspend fun addExerciseSet(
         workoutExerciseId: Long,
         exerciseSet: ExerciseSet
+    ): Long
+
+    suspend fun addExerciseToWorkout(
+        workoutExercise: WorkoutExercise
     ): Long
 
     // Read
@@ -31,6 +33,8 @@ interface WorkoutRepository {
     fun observeWorkoutExercisesByWorkoutId(workoutId: Long): Flow<List<WorkoutExercise>>
 
     suspend fun getWorkoutExercisesByWorkoutId(workoutId: Long): List<WorkoutExercise>
+
+    suspend fun getWorkoutExerciseById(workoutExerciseId: Long): WorkoutExercise?
 
     fun observeActiveWorkout(): Flow<Workout?>
 
@@ -69,7 +73,7 @@ interface WorkoutRepository {
 
     suspend fun deleteWorkout(workoutId: Long)
 
-    suspend fun deleteWorkoutExercise(workoutExerciseId: Long)
+    suspend fun deleteWorkoutExercise(workoutExerciseId: Long): Boolean
 
     suspend fun deleteExerciseSet(exerciseSetId: Long)
 }

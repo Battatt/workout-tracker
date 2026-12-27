@@ -7,7 +7,7 @@ data class WorkoutExercise(
     val position: Int,
     val trackingMode: TrackingMode = exercise.defaultTrackingMode,
     val loadMode: LoadMode = exercise.defaultLoadMode,
-    val sets: List<ExerciseSet>,
+    val sets: List<ExerciseSet> = emptyList(),
 ) {
     companion object {
         const val UNDEFINED_WORKOUT_EXERCISE_ID = 0L
