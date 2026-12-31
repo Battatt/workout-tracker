@@ -38,6 +38,10 @@ interface WorkoutRepository {
 
     fun observeActiveWorkout(): Flow<Workout?>
 
+    suspend fun getWorkoutExerciseBySetId(
+        exerciseSetId: Long
+    ): WorkoutExercise?
+
     // Update
 
     suspend fun renameWorkout(
@@ -60,14 +64,14 @@ interface WorkoutRepository {
     suspend fun updateWorkoutExerciseTrackingMode(
         workoutExerciseId: Long,
         trackingMode: TrackingMode
-    )
+    ): Boolean
 
     suspend fun updateWorkoutExerciseLoadMode(
         workoutExerciseId: Long,
         loadMode: LoadMode
-    )
+    ): Boolean
 
-    suspend fun updateExerciseSet(exerciseSet: ExerciseSet)
+    suspend fun updateExerciseSet(exerciseSet: ExerciseSet): Boolean
 
     // Delete
 
@@ -75,5 +79,5 @@ interface WorkoutRepository {
 
     suspend fun deleteWorkoutExercise(workoutExerciseId: Long): Boolean
 
-    suspend fun deleteExerciseSet(exerciseSetId: Long)
+    suspend fun deleteExerciseSet(exerciseSetId: Long): Boolean
 }

@@ -3,6 +3,7 @@ package com.example.workouttracker.domain.usecase.workout
 import com.example.workouttracker.domain.transaction.UnitOfWork
 import com.example.workouttracker.domain.model.Workout
 import com.example.workouttracker.domain.repository.WorkoutRepository
+import com.example.workouttracker.domain.validation.normalizeWorkoutName
 
 class CreateWorkoutUseCase(
     private val repository: WorkoutRepository,
@@ -17,7 +18,7 @@ class CreateWorkoutUseCase(
 
         return@runInTransaction repository.createWorkout(
             Workout(
-                name = name,
+                name = name.normalizeWorkoutName(),
                 startedAt = System.currentTimeMillis(),
             )
         )

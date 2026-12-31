@@ -4,6 +4,9 @@ import com.example.workouttracker.domain.transaction.UnitOfWork
 import com.example.workouttracker.domain.model.Side
 import com.example.workouttracker.domain.model.TrackingMode
 import com.example.workouttracker.domain.repository.WorkoutRepository
+import com.example.workouttracker.domain.validation.hasValidLoad
+import com.example.workouttracker.domain.validation.hasValidRepetitions
+import com.example.workouttracker.domain.validation.hasValidSides
 
 class CompleteWorkoutUseCase(
     private val repository: WorkoutRepository,
@@ -22,19 +25,15 @@ class CompleteWorkoutUseCase(
         for (exercise in exercises) {
             if (exercise.sets.isEmpty()) return@runInTransaction false
 
-            val expectedSides = when (exercise.trackingMode) {
-                TrackingMode.BILATERAL -> setOf(Side.BOTH)
-                TrackingMode.UNILATERAL -> setOf(Side.LEFT, Side.RIGHT)
-            }
-
             for (set in exercise.sets) {
-                val actualSides = set.results.map { it.side }.toSet()
-
-                if (actualSides != expectedSides ||
-                    set.results.size != expectedSides.size
-                ) {
+                if (!exercise.trackingMode.hasValidSides(set.results))
                     return@runInTransaction false
-                }
+
+                if (!exercise.loadMode.hasValidLoad(set.results))
+                    return@runInTransaction false
+
+                if (!set.results.hasValidRepetitions())
+                    return@runInTransaction false
             }
         }
 
